@@ -34,7 +34,7 @@ flowchart TB
 | **[Kdenlive](https://kdenlive.org)** | Edição de vídeo, aberta e grátis. |
 | **[ArtCraft](https://github.com/storytold/artcraft)** | Criar imagens e vídeo com IA de forma visual. |
 | **[Alethe](https://github.com/Kc1t/alethe-agents)** | Vários agentes de código ao mesmo tempo (Claude Code, Codex, Copilot e terminais) numa só app. |
-| **Ecrã inteiro** | O monitor principal do PC todo, com som, quando precisamos de mais do que uma app. Está no [KCU Window](https://github.com/KCUServices/kcu-window) (`/?app=ecra`). |
+| **Ecrã inteiro** | O monitor principal do PC todo, com som, quando precisamos de mais do que uma app. Está no [KCU Window](https://github.com/KCUuLAB/kcu-window) (`/?app=ecra`). |
 
 ## IA e agentes
 
@@ -42,10 +42,10 @@ flowchart TB
 |---|---|
 | **[Hermes Agent](https://github.com/NousResearch/hermes-agent)** | O "assistente da casa": crons, alertas, Discord e conversa. |
 | **[OmniRoute](https://github.com/diegosouzapw/OmniRoute)** | Uma porta só (compatível com a OpenAI) para muitos modelos grátis, com troca automática quando um falha. |
-| **[ComfyUI](https://github.com/comfyanonymous/ComfyUI)** | Imagem, vídeo, música e 3D com IA local. O nosso pipeline está no [kcu-ia-local](https://github.com/KCUServices/kcu-ia-local). |
+| **[ComfyUI](https://github.com/comfyanonymous/ComfyUI)** | Imagem, vídeo, música e 3D com IA local. O nosso pipeline está no [kcu-ia-local](https://github.com/KCUuLAB/kcu-ia-local). |
 | **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)** | Agente de programação no browser, ligado a modelos locais ou ao OmniRoute. |
 | **[Open WebUI](https://openwebui.com)** | O "ChatGPT de casa", ligado ao Ollama do Mac. |
-| **[Ollama](https://ollama.com)** | O servidor de modelos de texto. A nossa configuração em português está no [kcu-ia-local](https://github.com/KCUServices/kcu-ia-local). |
+| **[Ollama](https://ollama.com)** | O servidor de modelos de texto. A nossa configuração em português está no [kcu-ia-local](https://github.com/KCUuLAB/kcu-ia-local). |
 
 ## Serviços do homelab
 
@@ -69,7 +69,7 @@ flowchart TB
 | App | Para que usamos |
 |---|---|
 | **[Tailscale](https://tailscale.com)** | A rede privada: chegamos a tudo sem abrir portas no router. |
-| **[KCU Window](https://github.com/KCUServices/kcu-window)** | Uma app do PC (ou o ecrã inteiro) no telemóvel. |
+| **[KCU Window](https://github.com/KCUuLAB/kcu-window)** | Uma app do PC (ou o ecrã inteiro) no telemóvel. |
 | **[Chrome Remote Desktop](https://remotedesktop.google.com)** | O PC todo, quando o KCU Window não chega. |
 
 ## O dia a dia

@@ -1,6 +1,6 @@
 # KCU Stack 🧱
 
-[![Verificar](https://github.com/KCUServices/kcu-stack/actions/workflows/verificar.yml/badge.svg)](https://github.com/KCUServices/kcu-stack/actions/workflows/verificar.yml)
+[![Verificar](https://github.com/KCUuLAB/kcu-stack/actions/workflows/verificar.yml/badge.svg)](https://github.com/KCUuLAB/kcu-stack/actions/workflows/verificar.yml)
 
 **O nosso setup completo, como ele está a funcionar hoje.** São quatro máquinas em casa, um servidor Proxmox com 11 serviços, IA local a correr sem nuvem e as apps que usamos todos os dias. Para cada peça dizemos *para que serve* e *porque escolhemos assim*.
 
@@ -44,7 +44,7 @@ flowchart LR
 | [Proxmox](docs/proxmox.md) | Cada container e VM do servidor de casa, e o papel de cada um. |
 | [IA local](docs/ia.md) | Os modelos que usamos, em que máquina, e as definições que funcionam bem em 8 GB e em 16 GB de VRAM. |
 | [Apps do dia a dia](docs/apps.md) | Obsidian, Voice Studio, FreeBuff, a homepage, KCU Window, PIGGY + LifeOS… |
-| [Automáticos](docs/automaticos.md) | O que corre sozinho: desligar à noite, limpar RAM, vigias, backups, relatórios. O código está no [kcu-automaticos](https://github.com/KCUServices/kcu-automaticos). |
+| [Automáticos](docs/automaticos.md) | O que corre sozinho: desligar à noite, limpar RAM, vigias, backups, relatórios. O código está no [kcu-automaticos](https://github.com/KCUuLAB/kcu-automaticos). |
 | [Canal do Discord](docs/discord.md) | Onde os alertas, os backups e o agente nos avisam. |
 | [Tema da homepage](tema-homepage) | O `custom.css` da nossa página inicial, pronto a usar. |
 | [Fluxos do n8n](n8n) | Respostas automáticas a comentários: Instagram (comentário → DM com o link) e YouTube. |
@@ -86,10 +86,10 @@ Porque uma porta aberta é encontrada por bots em minutos. Com uma rede privada,
 O mini PC e o Mac gastam pouco e estão sempre ligados. Os dois PCs grandes desligam de madrugada.
 
 **Posso pedir para mostrarem uma parte em vídeo?**
-Sim, é para isso que servem as [Discussions](https://github.com/orgs/KCUServices/discussions/categories/ideas).
+Sim, é para isso que servem as [Discussions](https://github.com/KCUuLAB/.github/discussions/categories/ideas).
 
 ## Licença
 
-[PolyForm Noncommercial 1.0.0](LICENSE): podes usar e adaptar à vontade para uso pessoal. Para vender ou usar num negócio, fala connosco no Instagram [@kcu.services](https://www.instagram.com/kcu.services).
+[PolyForm Noncommercial 1.0.0](LICENSE): podes usar e adaptar à vontade para uso pessoal. Para vender ou usar num negócio, fala connosco no Instagram [@kcuu.lab](https://www.instagram.com/kcuu.lab).
 
-**Marca e imagens:** o nome KCU, os logótipos e as imagens dos produtos são da KCU Services, com todos os direitos reservados. A licença cobre só o código e a documentação. Ver [MARCA.md](MARCA.md).
+**Marca e imagens:** o nome KCU, os logótipos e as imagens dos produtos são do KCU Lab, com todos os direitos reservados. A licença cobre só o código e a documentação. Ver [MARCA.md](MARCA.md).
