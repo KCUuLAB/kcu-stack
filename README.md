@@ -1,5 +1,9 @@
 # KCU Stack 🧱
 
+<p align="center">
+  <img src=".github/capa.png" alt="kcu-stack" width="820">
+</p>
+
 [![Verificar](https://github.com/KCUuLAB/kcu-stack/actions/workflows/verificar.yml/badge.svg)](https://github.com/KCUuLAB/kcu-stack/actions/workflows/verificar.yml)
 
 **O nosso setup completo, como ele está a funcionar hoje.** São quatro máquinas em casa, um servidor Proxmox com 11 serviços, IA local a correr sem nuvem e as apps que usamos todos os dias. Para cada peça dizemos *para que serve* e *porque escolhemos assim*.
