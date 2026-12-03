@@ -86,3 +86,4 @@ WhisperX, MediaPipe, SAM2, Depth Anything V2, BEN2, CLAP e PySceneDetect, num se
 | DeepSeek Harness | agente de programação no browser | Gemma 4 do PC de jogos, ou modelos grátis pelo OmniRoute |
 | OmniRoute | uma porta só para muitos modelos grátis, com troca automática quando um falha | |
 | Claude Code | o resto: montar, corrigir e organizar tudo isto | |
+| Codex CLI e Gemini CLI | o "conselho": antes de uma tarefa grande, o Claude escreve o plano e o ChatGPT (pelo Codex) e o Gemini revêem-no, e revêem-se um ao outro. Quem decide e faz continua a ser o Claude | ChatGPT (subscrição Plus) e Gemini (chave grátis) |

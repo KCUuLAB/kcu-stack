@@ -24,7 +24,7 @@ flowchart TB
 | Máquina | Papel | CPU | GPU | RAM | Disco | Sistema |
 |---|---|---|---|---|---|---|
 | 🎮 PC de jogos | IA pesada (imagem, vídeo, transcrição) e jogos | Ryzen 7 7800X3D (8 núcleos) | RTX 4070 Ti SUPER, 16 GB | 32 GB DDR5 | NVMe 1 TB | Windows 11 Pro |
-| 💻 PC de trabalho | Agentes, estúdio de vídeo, apps de secretária | Ryzen 5 3600X | RTX 2060 SUPER, 8 GB | 32 GB DDR4 | NVMe 500 GB + HDD 2 TB | Windows 11 Pro |
+| 💻 PC de trabalho | Agentes, estúdio de vídeo, apps de secretária | Ryzen 5 3600X | RTX 2060 SUPER, 8 GB | 32 GB DDR4 | NVMe 500 GB + HDD 2 TB + 2 × HDD SAS 4 TB | Windows 11 Pro |
 | 🍎 Mac mini | IA de texto 24/7 | Apple M4 | integrada | 16 GB | SSD 256 GB | macOS |
 | 🧱 Mini PC | Servidor Proxmox (homelab) | Ryzen 5 7430U (12 threads) | integrada | 32 GB | SSD 480 GB | Proxmox VE 9 |
 
@@ -39,4 +39,5 @@ flowchart TB
 
 - **Windows num HDD não dá.** Arranques lentos e serviços a morrer por esperarem pelo disco. O sistema vai sempre para SSD.
 - **Separa IA de jogos em discos ou partições.** Os modelos ocupam centenas de GB e enchem o disco sem dares por isso.
+- **Discos SAS de servidor precisam de ar.** Dois HDD SAS de 4 TB numa placa SAS chegaram aos 50 °C parados dentro da caixa. Com uma ventoinha a soprar para eles ficam nos 27 a 31 °C, mesmo a escrever. Vêm com a cache de escrita desligada de fábrica: ligá-la levou a escrita de 115 para 173 MB/s.
 - **Um só SSD no servidor é um risco.** Faz backups para outra máquina desde o primeiro dia (ver [Automáticos](automaticos.md)).

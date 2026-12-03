@@ -33,6 +33,7 @@ flowchart TB
 | **[LM Studio](https://lmstudio.ai)** | Experimentar modelos de IA locais com uma janela simples. |
 | **[Kdenlive](https://kdenlive.org)** | Edição de vídeo, aberta e grátis. |
 | **[ArtCraft](https://github.com/storytold/artcraft)** | Criar imagens e vídeo com IA de forma visual. |
+| **[Codex CLI](https://github.com/openai/codex)** e **[Gemini CLI](https://github.com/google-gemini/gemini-cli)** | O ChatGPT e o Gemini no terminal. Usamo-los como "conselho" para rever os planos do Claude ([IA local](ia.md#agentes)). |
 | **[Alethe](https://github.com/Kc1t/alethe-agents)** | Vários agentes de código ao mesmo tempo (Claude Code, Codex, Copilot e terminais) numa só app. |
 | **Ecrã inteiro** | O monitor principal do PC todo, com som, quando precisamos de mais do que uma app. Está no [KCU Window](https://github.com/KCUuLAB/kcu-window) (`/?app=ecra`). |
 
@@ -46,6 +47,7 @@ flowchart TB
 | **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)** | Agente de programação no browser, ligado a modelos locais ou ao OmniRoute. |
 | **[Open WebUI](https://openwebui.com)** | O "ChatGPT de casa", ligado ao Ollama do Mac. |
 | **[Ollama](https://ollama.com)** | O servidor de modelos de texto. A nossa configuração em português está no [kcu-ia-local](https://github.com/KCUuLAB/kcu-ia-local). |
+| **[REA](https://github.com/morluto/rea) + [Ghidra](https://ghidra-sre.org)** | Engenharia reversa a partir do Claude Code: abre programas e páginas e explica o que fazem. Corre no PC de jogos. |
 
 ## Serviços do homelab
 
