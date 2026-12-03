@@ -86,7 +86,7 @@ Porque uma porta aberta é encontrada por bots em minutos. Com uma rede privada,
 O mini PC e o Mac gastam pouco e estão sempre ligados. Os dois PCs grandes desligam de madrugada.
 
 **Posso pedir para mostrarem uma parte em vídeo?**
-Sim, é para isso que servem as [Discussions](https://github.com/KCUuLAB/.github/discussions/categories/ideas).
+Sim, é para isso que servem as [Discussions](https://github.com/orgs/KCUuLAB/discussions/categories/ideas).
 
 ## Licença
 
