@@ -32,7 +32,7 @@ flowchart TB
 
 - **PC de jogos = GPU grande.** Os 16 GB de VRAM aguentam modelos de imagem e vídeo que não cabem noutro lado. Quando não está a gerar nada, joga-se nele.
 - **Mac mini = texto sempre ligado.** O M4 corre um modelo de 9B a uma velocidade decente e gasta muito pouco. Os agentes pedem-lhe texto a qualquer hora sem acordar os PCs grandes.
-- **PC de trabalho = onde se trabalha.** Agentes de programação, o estúdio de vídeo e as apps que abrimos no telemóvel com o [KCU Window](https://github.com/KCUServices/kcu-window).
+- **PC de trabalho = onde se trabalha.** Agentes de programação, o estúdio de vídeo e as apps que abrimos no telemóvel com o [KCU Window](https://github.com/KCUuLAB/kcu-window).
 - **Mini PC = o que nunca pode desligar.** DNS, automações, página inicial e vigias. Gasta pouco e está ligado 24/7.
 
 ## Lições que aprendemos

@@ -2,6 +2,10 @@
 
 Cada versão fica ligada ao episódio em que foi mostrada.
 
+## Mudança de casa: 2026-12-03
+
+- O repositório passou da KCU Services para o **KCU Lab** ([github.com/KCUuLAB](https://github.com/KCUuLAB)), onde ficam as ferramentas grátis que aparecem nos vídeos. Os links antigos continuam a funcionar. Se já o tinhas clonado: `git remote set-url origin https://github.com/KCUuLAB/kcu-stack`.
+
 ## [Por lançar]: 2026-11-27
 
 - **Firewall nos guests** (`homelab/firewall-guests`): um script para containers e VMs que liga a firewall do Proxmox com SSH só para quem administra, o resto da rede local como antes e o que vem de fora bloqueado. Guarda o `.fw` anterior, tem `--ensaio` e `--desfazer`, e um script para testar portas a partir de um container que não é admin.

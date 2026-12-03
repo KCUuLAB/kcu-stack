@@ -20,7 +20,7 @@ flowchart LR
 ## Como ligar
 
 1. No teu canal: Definições do canal → Integrações → **Webhooks** → Novo webhook. Copia o endereço.
-2. Guarda-o numa variável de ambiente e usa-o nos scripts. Os do [kcu-automaticos](https://github.com/KCUServices/kcu-automaticos) já leem `KCU_DISCORD_WEBHOOK`:
+2. Guarda-o numa variável de ambiente e usa-o nos scripts. Os do [kcu-automaticos](https://github.com/KCUuLAB/kcu-automaticos) já leem `KCU_DISCORD_WEBHOOK`:
 
    ```powershell
    [Environment]::SetEnvironmentVariable('KCU_DISCORD_WEBHOOK', 'https://discord.com/api/webhooks/...', 'User')
