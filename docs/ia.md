@@ -19,7 +19,7 @@ flowchart LR
         comfy["ComfyUI<br/>imagem · vídeo · música · 3D"]
     end
     subgraph trab["💻 PC de trabalho · 8 GB VRAM"]
-        whisper["WhisperX<br/>transcrição"]
+        whisper["WhisperX<br/>tempos das legendas"]
     end
     subgraph nuvem["☁️ Nuvem (só o que não cabe)"]
         grande["Modelo grande<br/>para pensar"]

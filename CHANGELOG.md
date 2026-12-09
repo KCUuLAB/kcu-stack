@@ -5,6 +5,7 @@ Cada versão fica ligada ao episódio em que foi mostrada.
 ## Documentação em dia: 2026-12-09
 
 - **Transcrição saiu do PC de jogos (06/12):** o servidor de voz e transcrição foi retirado; a transcrição passa a ser no PC de trabalho (WhisperX). Diagramas e tabelas de Máquinas, IA local e Automáticos corrigidos.
+- **IA local:** no diagrama, o WhisperX do PC de trabalho passa a dizer o que faz para o KCU Estúdio: acerta os tempos de cada palavra das legendas. A transcrição em si é feita pelo faster-whisper.
 - **Vigia de segurança no Mac mini:** junta os alertas e bloqueia sozinho os ataques web simples (CrowdSec), com o Qwen local a ler os alertas.
 - **Painel dos PCs** no Proxmox, ao lado do n8n e da ponte.
 
