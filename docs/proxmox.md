@@ -17,6 +17,7 @@ flowchart LR
             searx["🔎 SearXNG"]
             pulse["📊 Pulse"]
             outros["🧰 MyIP · PegaProx"]
+        painel["🖥️ Painel dos PCs"]
         end
         subgraph vms["VMs"]
             docker["🐳 Docker<br/>Homepage · Portainer<br/>Uptime Kuma · Glances"]
@@ -26,7 +27,7 @@ flowchart LR
     end
 
     vpn --> ponte
-    ponte --> docker & umbrel & streamio & agente & phone & searx & pihole & outros
+    ponte --> docker & umbrel & streamio & agente & phone & searx & pihole & outros & painel
     casa["🏠 Todos os aparelhos da casa"] -- "DNS" --> pihole
     pve -. "backup semanal" .-> bk["💾 Disco noutra máquina"]
 ```
@@ -40,7 +41,7 @@ flowchart LR
 | LXC | **pegaprox** | Painel extra para gerir o Proxmox. |
 | LXC | **searxng** | Motor de pesquisa privado, sem rastreio. |
 | LXC | **pulse** | Métricas do canal e da loja, e relatório todas as noites no Discord. |
-| LXC | **n8n + ponte** | Automações (n8n) e a "porta de entrada": um nginx que dá acesso aos serviços de casa pela rede privada. |
+| LXC | **n8n + ponte** | Automações (n8n), a "porta de entrada" (um nginx que dá acesso aos serviços de casa pela rede privada) e o Painel dos PCs: o ecrã de cada PC numa página, com botões para ligar e desligar. |
 | VM | **docker** | Página inicial ([homepage](https://gethomepage.dev)), Portainer, Uptime Kuma e Glances. |
 | VM | **umbrel** | [Umbrel](https://umbrel.com) com Home Assistant, AFFiNE, AudioBookShelf, BookLore, SwingMusic, [MeTube](https://github.com/alexta69/metube) (só para os nossos vídeos ou conteúdo com licença livre) e [RomM](https://github.com/rommapp/romm) (só cópias de jogos que temos)… |
 | VM | **streamio** | Servidor do [Stremio](https://www.stremio.com) para ver na TV e no telemóvel. Só com addons oficiais e legais. |

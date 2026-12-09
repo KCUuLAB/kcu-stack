@@ -2,6 +2,12 @@
 
 Cada versão fica ligada ao episódio em que foi mostrada.
 
+## Documentação em dia: 2026-12-09
+
+- **Transcrição saiu do PC de jogos (06/12):** o servidor de voz e transcrição foi retirado; a transcrição passa a ser no PC de trabalho (WhisperX). Diagramas e tabelas de Máquinas, IA local e Automáticos corrigidos.
+- **Vigia de segurança no Mac mini:** junta os alertas e bloqueia sozinho os ataques web simples (CrowdSec), com o Qwen local a ler os alertas.
+- **Painel dos PCs** no Proxmox, ao lado do n8n e da ponte.
+
 ## Mudança de casa: 2026-12-03
 
 - O repositório passou da KCU Services para o **KCU Lab** ([github.com/KCUuLAB](https://github.com/KCUuLAB)), onde ficam as ferramentas grátis que aparecem nos vídeos. Os links antigos continuam a funcionar. Se já o tinhas clonado: `git remote set-url origin https://github.com/KCUuLAB/kcu-stack`.

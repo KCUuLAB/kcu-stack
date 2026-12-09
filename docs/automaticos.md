@@ -57,12 +57,13 @@ flowchart LR
 
 | O quê | Quando | O que faz |
 |---|---|---|
-| Vigia de serviços | de 5 em 5 min | Volta a arrancar a voz, o ComfyUI, o Ollama e o Syncthing se caírem. Vigia também as outras máquinas. |
+| Vigia de serviços | de 5 em 5 min | Volta a arrancar o ComfyUI, o Ollama e o Syncthing se caírem. Vigia também as outras máquinas. |
 | Guardião | rápido de 5 em 5 min, completo de hora a hora | Saúde do PC de trabalho, com alertas no Discord. |
 | Triagem de alertas | de 30 em 30 min | O agente lê os alertas e separa o urgente do ruído. |
 | Recuperar quedas | de 5 em 5 min | Deteta cortes de luz e de rede e volta a pôr os crons a correr. |
 | Estado das máquinas | de 10 em 10 min | Página com a saúde de tudo, e atualizações pendentes de 6 em 6 h. |
 | Vigia do servidor | de 5 em 5 min | No Proxmox, junto com as atualizações de segurança automáticas. |
+| Vigia de segurança | sempre ligado, no Mac mini | Junta os alertas de segurança do servidor, do DNS e dos sites. Ataques web simples (sondagens e bots conhecidos) ficam bloqueados sozinhos durante umas horas pelo [CrowdSec](https://www.crowdsec.net); o resto chega até nós no Discord. Quem lê os alertas é o Qwen do Mac, sem API paga. |
 
 ## Dados e relatórios
 
