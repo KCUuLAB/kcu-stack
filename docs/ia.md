@@ -17,7 +17,9 @@ flowchart LR
     subgraph jogos["🎮 PC de jogos · 16 GB VRAM"]
         gemma["Gemma 4 12B<br/>código"]
         comfy["ComfyUI<br/>imagem · vídeo · música · 3D"]
-        whisper["Whisper<br/>transcrição"]
+    end
+    subgraph trab["💻 PC de trabalho · 8 GB VRAM"]
+        whisper["WhisperX<br/>transcrição"]
     end
     subgraph nuvem["☁️ Nuvem (só o que não cabe)"]
         grande["Modelo grande<br/>para pensar"]
@@ -31,7 +33,6 @@ flowchart LR
     dsh -. "se o PC estiver ocupado" .-> omni
     estudio --> comfy
     estudio --> whisper
-    whisper -. "liberta a GPU antes" .-> comfy
 ```
 
 ## Texto: Mac mini (sempre ligado)
@@ -68,13 +69,12 @@ flowchart LR
 | Música | ACE-Step | |
 | 3D | TRELLIS.2 | imagem → modelo 3D |
 | Aumentar e suavizar | SeedVR2, RealESRGAN, FILM | vertical 1080×1920 a 60 fps |
-| Transcrição | Whisper large-v3-turbo (faster-whisper) | tempos por palavra, para legendas |
 
-**Truque que faz diferença:** o servidor de transcrição liberta a GPU sozinho (manda o ComfyUI e o Ollama descarregar os modelos) antes de trabalhar. Assim, 16 GB chegam para tudo, só que não ao mesmo tempo.
+**Mudança de dezembro:** a transcrição corria aqui, num servidor que libertava a GPU antes de trabalhar. Saiu a 06/12: a transcrição passou para o PC de trabalho (WhisperX, em baixo) e os 16 GB ficam para o ComfyUI e o modelo de código.
 
 ## Ferramentas de vídeo: PC de trabalho (8 GB VRAM)
 
-WhisperX, MediaPipe, SAM2, Depth Anything V2, BEN2, CLAP e PySceneDetect, num servidor local. Cortar silêncios, seguir caras, tirar fundos e achar cenas.
+WhisperX (transcrição com tempos por palavra, para legendas), MediaPipe, SAM2, Depth Anything V2, BEN2, CLAP e PySceneDetect, num servidor local. Cortar silêncios, seguir caras, tirar fundos e achar cenas.
 
 **Atenção às licenças:** alguns modelos (por exemplo o Demucs e certas versões do Depth Anything) não deixam uso comercial. Confirma antes de usar num produto pago.
 

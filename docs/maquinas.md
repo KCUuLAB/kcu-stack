@@ -5,16 +5,16 @@ São quatro máquinas, cada uma com um papel. A regra é simples: **o trabalho v
 ```mermaid
 flowchart TB
     subgraph sempre["🟢 Sempre ligadas (gastam pouco)"]
-        mac["🍎 Mac mini · M4 · 16 GB<br/>IA de texto"]
+        mac["🍎 Mac mini · M4 · 16 GB<br/>IA de texto, vigia de segurança"]
         pve["🧱 Mini PC · Proxmox<br/>DNS, automações, página inicial, vigias"]
     end
     subgraph dia["🌙 Dormem de madrugada"]
-        jogos["🎮 PC de jogos · RTX 4070 Ti SUPER 16 GB<br/>imagem, vídeo, transcrição, código"]
-        trab["💻 PC de trabalho · RTX 2060 SUPER 8 GB<br/>agentes, estúdio, apps"]
+        jogos["🎮 PC de jogos · RTX 4070 Ti SUPER 16 GB<br/>imagem, vídeo, 3D, código"]
+        trab["💻 PC de trabalho · RTX 2060 SUPER 8 GB<br/>agentes, estúdio, transcrição, apps"]
     end
 
     trab -- "texto e resumos" --> mac
-    trab -- "imagem, vídeo, legendas" --> jogos
+    trab -- "imagem, vídeo, 3D" --> jogos
     pve -- "vigia e acorda" --> trab
     pve -- "vigia" --> jogos
     pve -- "vigia" --> mac
@@ -23,9 +23,9 @@ flowchart TB
 
 | Máquina | Papel | CPU | GPU | RAM | Disco | Sistema |
 |---|---|---|---|---|---|---|
-| 🎮 PC de jogos | IA pesada (imagem, vídeo, transcrição) e jogos | Ryzen 7 7800X3D (8 núcleos) | RTX 4070 Ti SUPER, 16 GB | 32 GB DDR5 | NVMe 1 TB | Windows 11 Pro |
-| 💻 PC de trabalho | Agentes, estúdio de vídeo, apps de secretária | Ryzen 5 3600X | RTX 2060 SUPER, 8 GB | 32 GB DDR4 | NVMe 500 GB + HDD 2 TB + 2 × HDD SAS 4 TB | Windows 11 Pro |
-| 🍎 Mac mini | IA de texto 24/7 | Apple M4 | integrada | 16 GB | SSD 256 GB | macOS |
+| 🎮 PC de jogos | IA pesada (imagem, vídeo, 3D) e jogos | Ryzen 7 7800X3D (8 núcleos) | RTX 4070 Ti SUPER, 16 GB | 32 GB DDR5 | NVMe 1 TB | Windows 11 Pro |
+| 💻 PC de trabalho | Agentes, estúdio de vídeo, transcrição, apps de secretária | Ryzen 5 3600X | RTX 2060 SUPER, 8 GB | 32 GB DDR4 | NVMe 500 GB + HDD 2 TB + 2 × HDD SAS 4 TB | Windows 11 Pro |
+| 🍎 Mac mini | IA de texto 24/7 e vigia de segurança | Apple M4 | integrada | 16 GB | SSD 256 GB | macOS |
 | 🧱 Mini PC | Servidor Proxmox (homelab) | Ryzen 5 7430U (12 threads) | integrada | 32 GB | SSD 480 GB | Proxmox VE 9 |
 
 ## Porquê assim

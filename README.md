@@ -42,7 +42,7 @@
 flowchart LR
     tel["📱 Telemóvel / portátil<br/>(em casa ou fora)"]
     vpn{{"🔐 Rede privada<br/>Tailscale"}}
-    jogos["🎮 PC de jogos<br/>IA pesada: imagem, vídeo, voz"]
+    jogos["🎮 PC de jogos<br/>IA pesada: imagem, vídeo, 3D"]
     trab["💻 PC de trabalho<br/>agentes, estúdio, apps"]
     mac["🍎 Mac mini<br/>IA de texto, sempre ligado"]
     pve["🧱 Mini PC Proxmox<br/>homelab 24/7"]
