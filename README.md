@@ -60,12 +60,6 @@ flowchart LR
 
 **A ideia central:** nada está aberto à internet. Tudo passa por uma rede privada (Tailscale), e um pequeno servidor no Proxmox faz de "porta de entrada" única para os serviços de casa. Do telemóvel, abrimos uma página inicial e chegamos a tudo.
 
-<div align="right">
-
-[![][voltar]](#readme-top)
-
-</div>
-
 ## O que está aqui
 
 | Parte | O que tem |
@@ -80,12 +74,6 @@ flowchart LR
 | [Fluxos do n8n](n8n) | Respostas automáticas a comentários: Instagram (comentário → DM com o link) e YouTube. |
 | [Homelab](homelab) | Modelos prontos a adaptar: a [ponte Tailscale](homelab/ponte-tailscale) (um só endereço para todos os serviços de casa), o [backup semanal do Proxmox](homelab/backup-proxmox) com aviso no Discord, a [firewall nos guests](homelab/firewall-guests) (SSH só para quem administra) e a [atualização para o Debian 13](homelab/atualizar-debian13) com backup antes. |
 
-<div align="right">
-
-[![][voltar]](#readme-top)
-
-</div>
-
 ## Princípios que seguimos
 
 1. **Local primeiro.** Se dá para correr em casa, corre em casa. A nuvem fica para o que não cabe.
@@ -93,12 +81,6 @@ flowchart LR
 3. **Nada exposto.** Rede privada para entrar, sem portas abertas no router.
 4. **Tudo se vigia sozinho.** Se algo cai, volta a arrancar e avisa no Discord.
 5. **Os PCs dormem.** Desligam de madrugada quando ninguém os está a usar, e ligam sozinhos de manhã.
-
-<div align="right">
-
-[![][voltar]](#readme-top)
-
-</div>
 
 ## O que fica de fora (de propósito)
 
@@ -122,12 +104,6 @@ Queres isto montado no teu sem perder fins de semana? Temos a [Assistência KCU]
 
 O que mudou em cada versão está no [CHANGELOG](CHANGELOG.md).
 
-<div align="right">
-
-[![][voltar]](#readme-top)
-
-</div>
-
 ## FAQ
 
 **Preciso de 4 máquinas?**
@@ -142,12 +118,6 @@ O mini PC e o Mac gastam pouco e estão sempre ligados. Os dois PCs grandes desl
 **Posso pedir para mostrarem uma parte em vídeo?**
 Sim, é para isso que servem as [Discussions](https://github.com/orgs/KCUuLAB/discussions/categories/ideas).
 
-<div align="right">
-
-[![][voltar]](#readme-top)
-
-</div>
-
 ## 💬 Comunidade
 
 | | |
@@ -155,12 +125,6 @@ Sim, é para isso que servem as [Discussions](https://github.com/orgs/KCUuLAB/di
 | 💬 **[Discord do KCU Estúdio](https://discord.gg/PB48nVT9Ze)** | Conversa, tira dúvidas e pede ajuda privada por ticket. |
 | 💡 **[Ideias no GitHub](https://github.com/orgs/KCUuLAB/discussions/categories/ideas)** | Propõe melhorias: as boas entram, com o teu nome. |
 | ▶️ **[KCU Lab no YouTube](https://www.youtube.com/@KCUuLab)** | Vídeos completos, do início ao fim, sem cortes. |
-
-<div align="right">
-
-[![][voltar]](#readme-top)
-
-</div>
 
 ## Licença
 
@@ -173,7 +137,6 @@ Sim, é para isso que servem as [Discussions](https://github.com/orgs/KCUuLAB/di
 [![][voltar]](#readme-top)
 
 </div>
-
 
 [voltar]: https://img.shields.io/badge/VOLTAR_AO_TOPO-151515?style=flat-square&labelColor=black
 [discord]: https://img.shields.io/badge/Discord-comunidade-5865F2?style=flat-square&labelColor=black&logo=discord&logoColor=white
