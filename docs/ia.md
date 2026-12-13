@@ -26,7 +26,6 @@ flowchart LR
         omni["OmniRoute<br/>modelos grátis"]
     end
 
-    hermes -- "tarefas pequenas" --> qwen
     hermes -- "pensar a sério" --> grande
     webui --> qwen
     dsh --> gemma
@@ -82,7 +81,7 @@ WhisperX (transcrição com tempos por palavra, para legendas), MediaPipe, SAM2,
 
 | Agente | O que faz | Cérebro |
 |---|---|---|
-| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | o "assistente da casa": crons, alertas, Discord | modelo grande na nuvem para pensar; tarefas pequenas no Qwen do Mac |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | uma equipa de agentes com um coordenador: cada um tem o seu papel (código, vídeo, revisão, automações…) e só o coordenador fala connosco. O Mac mini e o container do LifeOS têm o seu próprio Hermes e recebem pedidos do principal | modelos grandes por subscrição; os modelos grátis do OmniRoute ficam de reserva |
 | DeepSeek Harness | agente de programação no browser | Gemma 4 do PC de jogos, ou modelos grátis pelo OmniRoute |
 | OmniRoute | uma porta só para muitos modelos grátis, com troca automática quando um falha | |
 | Claude Code | o resto: montar, corrigir e organizar tudo isto | |

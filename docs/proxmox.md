@@ -51,7 +51,7 @@ flowchart LR
 - **LXC sempre que dá, VM só quando é preciso.** Um LXC gasta muito menos. A VM fica para o que precisa do seu próprio kernel (Docker "a sério", Umbrel).
 - **A ponte.** Em vez de pôr cada serviço na rede privada, um único container faz de porta de entrada e encaminha para os outros. Para juntar um serviço novo basta uma linha de configuração. O modelo está em [homelab/ponte-tailscale](../homelab/ponte-tailscale).
 - **Webhooks à parte.** O n8n recebe webhooks de fora por um túnel de saída que só deixa passar esses caminhos. O resto do servidor nunca fica visível.
-- **Backups para outra máquina.** Todas as semanas, para um disco do PC de trabalho. Um backup no mesmo disco não é backup. Como montar está em [homelab/backup-proxmox](../homelab/backup-proxmox).
+- **Backups para outra máquina.** Todas as semanas, para um disco do PC de trabalho. A VM do Stremio fica de fora, por escolha. Um backup no mesmo disco não é backup. Como montar está em [homelab/backup-proxmox](../homelab/backup-proxmox).
 
 ## Uso legal
 
