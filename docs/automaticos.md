@@ -12,7 +12,7 @@ timeline
     05h00 : Reinício de reserva, se o PC ficou ligado e parado
     08h30 : Tempo da região no Discord
     09h00 : Os PCs ligam-se sozinhos (BIOS)
-    12h00 : Domingo - backup do Proxmox inteiro
+    12h00 : Domingo - backup do Proxmox
     13h30 : Manutenção diária
     14h00 : Domingo - manutenção maior
     23h00 : Relatório do canal e da loja no Discord
@@ -24,7 +24,7 @@ timeline
 flowchart LR
     subgraph vigias["⏱️ De poucos em poucos minutos"]
         v1["Vigia de serviços · 5 min"]
-        v2["Guardião · 5 min / 1 h"]
+        v2["Saúde do PC · 5 min / 1 h"]
         v3["Recuperar quedas · 5 min"]
         v4["Estado das máquinas · 10 min"]
         v5["Limpar RAM · 30 min"]
@@ -58,18 +58,17 @@ flowchart LR
 | O quê | Quando | O que faz |
 |---|---|---|
 | Vigia de serviços | de 5 em 5 min | Volta a arrancar o ComfyUI, o Ollama e o Syncthing se caírem. Vigia também as outras máquinas. |
-| Guardião | rápido de 5 em 5 min, completo de hora a hora | Saúde do PC de trabalho, com alertas no Discord. |
+| Saúde do PC | rápido de 5 em 5 min, completo de hora a hora | Saúde do PC de trabalho, com alertas no Discord. |
 | Triagem de alertas | de 30 em 30 min | O agente lê os alertas e separa o urgente do ruído. |
 | Recuperar quedas | de 5 em 5 min | Deteta cortes de luz e de rede e volta a pôr os crons a correr. |
 | Estado das máquinas | de 10 em 10 min | Página com a saúde de tudo, e atualizações pendentes de 6 em 6 h. |
 | Vigia do servidor | de 5 em 5 min | No Proxmox, junto com as atualizações de segurança automáticas. |
-| Vigia de segurança | sempre ligado, no Mac mini | Junta os alertas de segurança do servidor, do DNS e dos sites. Ataques web simples (sondagens e bots conhecidos) ficam bloqueados sozinhos durante umas horas pelo [CrowdSec](https://www.crowdsec.net); o resto chega até nós no Discord. Quem lê os alertas é o Qwen do Mac, sem API paga. |
 
 ## Dados e relatórios
 
 | O quê | Quando |
 |---|---|
-| Backup do Proxmox inteiro | domingos às 12:00, para outra máquina, guarda os 2 últimos e avisa no Discord se falhar |
+| Backup do Proxmox (tudo menos a VM do Stremio) | domingos às 12:00, para outra máquina, guarda os 2 últimos e avisa no Discord se falhar |
 | Cópia das configurações | todos os dias às 04:30, sincronizada para outra máquina |
 | Relatório do canal e da loja | todos os dias às 23:00 no Discord |
 | Tempo da região | todos os dias às 08:30 no Discord |
@@ -77,4 +76,4 @@ flowchart LR
 
 ## Arranque
 
-Quando o PC liga, tudo o que precisa de estar a correr arranca sozinho por **tarefas agendadas**: as apps que têm janela correm como *Interactive*, dentro da sessão do utilizador. Evitamos a "pasta de Arranque", onde as coisas ficam espalhadas.
+Quando o PC liga, tudo o que precisa de estar a correr arranca sozinho por **tarefas agendadas**: as apps que têm janela correm como *Interactive*, dentro da sessão do utilizador. Evitamos a "pasta de Arranque", onde as coisas ficam espalhadas. A exceção é o gateway dos agentes no PC de jogos, que arranca por lá.
