@@ -2,6 +2,10 @@
 
 Cada versão fica ligada ao episódio em que foi mostrada.
 
+## Ligação à montra do KCU Estúdio: 2026-12-14
+
+- Em Apps, a ligação do KCU Estúdio aponta para a montra no KCU Lab.
+
 ## Documentação em dia: 2026-12-13
 
 - **Agentes:** o Hermes passou de um assistente só para uma equipa de agentes com coordenador, com Hermes próprios no Mac mini e no container do LifeOS. Usa modelos por subscrição, já não o Qwen do Mac.
