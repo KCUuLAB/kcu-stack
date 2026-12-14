@@ -79,7 +79,7 @@ flowchart TB
 | App | Para que usamos |
 |---|---|
 | **[PIGGY + LifeOS](https://whop.com/kcu-services/kcu-piggy-lifeos/)** | As finanças e o "sistema de vida" em ficheiros markdown, sem dar dados a ninguém. |
-| **KCU Estúdio** | O nosso estúdio de vídeo com IA. Ver a [montra](https://github.com/KCUServices/kcu-estudio). |
+| **KCU Estúdio** | O nosso estúdio de vídeo com IA. Ver a [montra](https://github.com/KCUuLAB/kcu-studio). |
 | **Canal do Discord** | Onde os alertas, os backups e o agente nos avisam. Ver [Discord](discord.md). |
 | **[Syncthing](https://syncthing.net)** | Sincronizar ficheiros entre máquinas sem nuvem. |
 
