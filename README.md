@@ -26,11 +26,11 @@
 
 </details>
 
-**O nosso setup completo, como ele está a funcionar hoje.** São quatro máquinas em casa, um servidor Proxmox com 11 serviços, IA local a correr sem nuvem e as apps que usamos todos os dias. Para cada peça dizemos *para que serve* e *porque escolhemos assim*.
+**O nosso setup completo, como ele está a funcionar hoje.** São cinco máquinas em casa, um servidor Proxmox com 11 serviços, IA local a correr sem nuvem e as apps que usamos todos os dias. Para cada peça dizemos *para que serve* e *porque escolhemos assim*.
 
 > Isto não é um tutorial de "copia e cola". É um mapa: vê o que te faz sentido e adapta ao teu. Nos vídeos mostramos cada parte a ser usada, sem cortes.
 >
-> *Our full home setup: four machines, a Proxmox server, local AI and the apps we use every day, with the reasons behind each choice. (In Portuguese.)*
+> *Our full home setup: five machines, a Proxmox server, local AI and the apps we use every day, with the reasons behind each choice. (In Portuguese.)*
 
 ![A nossa página inicial](img/homepage.png)
 
@@ -46,6 +46,8 @@ flowchart LR
     trab["💻 PC de trabalho<br/>agentes, estúdio, apps"]
     mac["🍎 Mac mini<br/>IA de texto, sempre ligado"]
     pve["🧱 Mini PC Proxmox<br/>homelab 24/7"]
+    sites["🌐 Portátil Sony<br/>serve os nossos sites"]
+    visitas["🌍 Quem visita os sites"]
 
     tel --> vpn
     vpn --> pve
@@ -56,15 +58,17 @@ flowchart LR
     trab -- "pede texto" --> mac
     trab -- "pede imagem/vídeo" --> jogos
     pve -- "backup semanal" --> trab
+    trab -- "envia as páginas" --> sites
+    visitas -- "pela Cloudflare,<br/>por túnel de saída" --> sites
 ```
 
-**A ideia central:** nada está aberto à internet. Tudo passa por uma rede privada (Tailscale), e um pequeno servidor no Proxmox faz de "porta de entrada" única para os serviços de casa. Do telemóvel, abrimos uma página inicial e chegamos a tudo.
+**A ideia central:** não há portas abertas no router. Só os sites são públicos, e passam pela Cloudflare, por um túnel que sai de casa. O resto passa por uma rede privada (Tailscale), e um pequeno servidor no Proxmox faz de "porta de entrada" única para os serviços de casa. Do telemóvel, abrimos uma página inicial e chegamos a tudo.
 
 ## O que está aqui
 
 | Parte | O que tem |
 |---|---|
-| [Máquinas](docs/maquinas.md) | As 4 máquinas, o hardware de cada uma e porque cada coisa corre onde corre. |
+| [Máquinas](docs/maquinas.md) | As 5 máquinas, o hardware de cada uma e porque cada coisa corre onde corre. |
 | [Proxmox](docs/proxmox.md) | Cada container e VM do servidor de casa, e o papel de cada um. |
 | [IA local](docs/ia.md) | Os modelos que usamos, em que máquina, e as definições que funcionam bem em 8 GB e em 16 GB de VRAM. |
 | [Apps do dia a dia](docs/apps.md) | Obsidian, Voice Studio, FreeBuff, a homepage, KCU Window, PIGGY + LifeOS… |
@@ -77,8 +81,8 @@ flowchart LR
 ## Princípios que seguimos
 
 1. **Local primeiro.** Se dá para correr em casa, corre em casa. A nuvem fica para o que não cabe.
-2. **Cada máquina com um papel.** A GPU grande faz imagem e vídeo, o Mac faz texto 24/7 a gastar pouco, e o Proxmox guarda os serviços que nunca podem desligar.
-3. **Nada exposto.** Rede privada para entrar, sem portas abertas no router.
+2. **Cada máquina com um papel.** A GPU grande faz imagem e vídeo, o Mac faz texto 24/7 a gastar pouco, o Proxmox guarda os serviços que nunca podem desligar, e um portátil antigo só serve os sites.
+3. **Nenhuma porta aberta.** Rede privada para entrar. Os sites, que são públicos, vivem numa máquina à parte e saem por túnel.
 4. **Tudo se vigia sozinho.** Se algo cai, volta a arrancar e avisa no Discord.
 5. **Os PCs dormem.** Desligam de madrugada quando ninguém os está a usar, e ligam sozinhos de manhã.
 
@@ -106,7 +110,7 @@ O que mudou em cada versão está no [CHANGELOG](CHANGELOG.md).
 
 ## FAQ
 
-**Preciso de 4 máquinas?**
+**Preciso de 5 máquinas?**
 Não. Começa com uma. Um mini PC com Proxmox já te dá a homepage, o Pi-hole e as automações. Junta IA quando tiveres uma GPU.
 
 **Porquê Tailscale e não abrir portas?**

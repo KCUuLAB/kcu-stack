@@ -2,6 +2,12 @@
 
 Cada versão fica ligada ao episódio em que foi mostrada.
 
+## A quinta máquina: 2026-12-20
+
+- **Faltava o portátil Sony que serve os nossos sites.** Entra em Máquinas e nos diagramas, com o porquê de estar separado do resto.
+- **«Nada exposto» ficou mais certo:** os sites são públicos, e passam pela Cloudflare por um túnel de saída. Não há portas abertas no router.
+- O que está à volta das máquinas: switch, patch panel, UPS, ecrã e disco portátil.
+
 ## Ligação à montra do KCU Estúdio: 2026-12-14
 
 - Em Apps, a ligação do KCU Estúdio aponta para a montra no KCU Lab.
