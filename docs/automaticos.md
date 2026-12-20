@@ -7,11 +7,9 @@ O que corre sozinho. A regra: **se uma coisa se faz mais de duas vezes à mão, 
 ```mermaid
 timeline
     title O que acontece sozinho, ao longo do dia
-    01h00 : Os PCs desligam-se se ninguém os estiver a usar
-    04h30 : Cópia das configurações para outra máquina
-    05h00 : Reinício de reserva, se o PC ficou ligado e parado
+    00h00 : Driver da placa gráfica, se houver novo e o PC estiver livre
+    00h15 : Cópia das configurações para outra máquina
     08h30 : Tempo da região no Discord
-    09h00 : Os PCs ligam-se sozinhos (BIOS)
     12h00 : Domingo - backup do Proxmox
     13h30 : Manutenção diária
     14h00 : Domingo - manutenção maior
@@ -40,9 +38,8 @@ flowchart LR
 
 | O quê | Quando | Como |
 |---|---|---|
-| Desligar os PCs | 01:00, e volta a tentar de 15 em 15 min até às 03:00 | **Não** desliga se alguém estiver a usar o PC, se a GPU/CPU estiverem ocupadas, se um agente estiver a trabalhar ou se existir um ficheiro "não desligar". |
-| Ligar os PCs | 09:00 | Pela própria BIOS (despertar por relógio). |
-| Reinício de reserva | 05:00 | Só se o PC não desligou e está parado. |
+| Desligar os PCs | desativado desde 20/12 (era à 01:00) | Deixámos de o usar porque há trabalho a correr de noite. O script continua no [kcu-automaticos](https://github.com/KCUuLAB/kcu-automaticos/tree/main/desligar-noite). **Não** desliga se alguém estiver a usar o PC, se a GPU/CPU estiverem ocupadas, se um agente estiver a trabalhar ou se existir um ficheiro "não desligar". |
+| Ligar os PCs | 09:00, se estiverem desligados | Pela própria BIOS (despertar por relógio). |
 | Acordar à distância | à mão | Wake-on-LAN a partir de outra máquina da casa. |
 
 ## Limpeza
@@ -69,7 +66,7 @@ flowchart LR
 | O quê | Quando |
 |---|---|
 | Backup do Proxmox (tudo menos a VM do Stremio) | domingos às 12:00, para outra máquina, guarda os 2 últimos e avisa no Discord se falhar |
-| Cópia das configurações | todos os dias às 04:30, sincronizada para outra máquina |
+| Cópia das configurações | todos os dias às 00:15, sincronizada para outra máquina |
 | Relatório do canal e da loja | todos os dias às 23:00 no Discord |
 | Tempo da região | todos os dias às 08:30 no Discord |
 | Respostas a comentários (YouTube / Instagram) | n8n, de 10 em 10 min ou por webhook |

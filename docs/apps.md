@@ -33,7 +33,7 @@ flowchart TB
 | **[LM Studio](https://lmstudio.ai)** | Experimentar modelos de IA locais com uma janela simples. |
 | **[Kdenlive](https://kdenlive.org)** | Edição de vídeo, aberta e grátis. |
 | **[ArtCraft](https://github.com/storytold/artcraft)** | Criar imagens e vídeo com IA de forma visual. |
-| **[Codex CLI](https://github.com/openai/codex)** e **[Gemini CLI](https://github.com/google-gemini/gemini-cli)** | O ChatGPT e o Gemini no terminal. Usamo-los como "conselho" para rever os planos do Claude ([IA local](ia.md#agentes)). |
+| **[Codex CLI](https://github.com/openai/codex)** e **[Gemini CLI](https://github.com/google-gemini/gemini-cli)** | O ChatGPT e o Gemini no terminal. Usamos o ChatGPT e o Gemini como "conselho" para rever os planos do Claude ([IA local](ia.md#agentes)). |
 | **[Alethe](https://github.com/Kc1t/alethe-agents)** | Vários agentes de código ao mesmo tempo (Claude Code, Codex, Copilot e terminais) numa só app. |
 | **Ecrã inteiro** | O monitor principal do PC todo, com som, quando precisamos de mais do que uma app. Está no [KCU Window](https://github.com/KCUuLAB/kcu-window) (`/?app=ecra`). |
 

@@ -72,7 +72,7 @@ flowchart LR
 | [Proxmox](docs/proxmox.md) | Cada container e VM do servidor de casa, e o papel de cada um. |
 | [IA local](docs/ia.md) | Os modelos que usamos, em que máquina, e as definições que funcionam bem em 8 GB e em 16 GB de VRAM. |
 | [Apps do dia a dia](docs/apps.md) | Obsidian, Voice Studio, FreeBuff, a homepage, KCU Window, PIGGY + LifeOS… |
-| [Automáticos](docs/automaticos.md) | O que corre sozinho: desligar à noite, limpar RAM, vigias, backups, relatórios. O código está no [kcu-automaticos](https://github.com/KCUuLAB/kcu-automaticos). |
+| [Automáticos](docs/automaticos.md) | O que corre sozinho: limpar RAM, manutenção, vigias, backups, relatórios. O código está no [kcu-automaticos](https://github.com/KCUuLAB/kcu-automaticos). |
 | [Canal do Discord](docs/discord.md) | Onde os alertas, os backups e o agente nos avisam. |
 | [Tema da homepage](tema-homepage) | O `custom.css` da nossa página inicial, pronto a usar. |
 | [Fluxos do n8n](n8n) | Respostas automáticas a comentários: Instagram (comentário → DM com o link) e YouTube. |
@@ -84,7 +84,7 @@ flowchart LR
 2. **Cada máquina com um papel.** A GPU grande faz imagem e vídeo, o Mac faz texto 24/7 a gastar pouco, o Proxmox guarda os serviços que nunca podem desligar, e um portátil antigo só serve os sites.
 3. **Nenhuma porta aberta.** Rede privada para entrar. Os sites, que são públicos, vivem numa máquina à parte e saem por túnel.
 4. **Tudo se vigia sozinho.** Se algo cai, volta a arrancar e avisa no Discord.
-5. **Os PCs dormem.** Desligam de madrugada quando ninguém os está a usar, e ligam sozinhos de manhã.
+5. **Nada corre ao calhas.** Cada tarefa tem hora, só mexe quando o PC está livre e deixa registo do que fez.
 
 ## O que fica de fora (de propósito)
 
@@ -117,7 +117,7 @@ Não. Começa com uma. Um mini PC com Proxmox já te dá a homepage, o Pi-hole e
 Porque uma porta aberta é encontrada por bots em minutos. Com uma rede privada, só os teus aparelhos chegam aos serviços.
 
 **Quanto gasta isto de luz?**
-O mini PC e o Mac gastam pouco e estão sempre ligados. Os dois PCs grandes desligam de madrugada.
+O mini PC, o Mac e o portátil gastam pouco e estão sempre ligados. Os dois PCs grandes são os que mais gastam. Se não precisas deles à noite, o [desligar-noite](https://github.com/KCUuLAB/kcu-automaticos/tree/main/desligar-noite) desliga-os sem cortar o trabalho a ninguém.
 
 **Posso pedir para mostrarem uma parte em vídeo?**
 Sim, é para isso que servem as [Discussions](https://github.com/orgs/KCUuLAB/discussions/categories/ideas).

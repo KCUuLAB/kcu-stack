@@ -81,8 +81,8 @@ WhisperX (transcrição com tempos por palavra, para legendas), MediaPipe, SAM2,
 
 | Agente | O que faz | Cérebro |
 |---|---|---|
-| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | uma equipa de agentes com um coordenador: cada um tem o seu papel (código, vídeo, revisão, automações…) e só o coordenador fala connosco. O Mac mini e o container do LifeOS têm o seu próprio Hermes e recebem pedidos do principal | modelos grandes por subscrição; os modelos grátis do OmniRoute ficam de reserva |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | uma equipa de agentes com um coordenador: cada um tem o seu papel (código, vídeo, revisão, automações…) e só o coordenador fala connosco. O principal corre num container do Proxmox, para estar sempre ligado. O Mac mini, os dois PCs e o LifeOS têm o seu próprio Hermes e recebem pedidos dele | modelos grandes por subscrição; os modelos grátis do OmniRoute ficam de reserva |
 | DeepSeek Harness | agente de programação no browser | Gemma 4 do PC de jogos, ou modelos grátis pelo OmniRoute |
 | OmniRoute | uma porta só para muitos modelos grátis, com troca automática quando um falha | |
 | Claude Code | o resto: montar, corrigir e organizar tudo isto | |
-| Codex CLI e Gemini CLI | o "conselho": antes de uma tarefa grande, o Claude escreve o plano e o ChatGPT (pelo Codex) e o Gemini revêem-no, e revêem-se um ao outro. Quem decide e faz continua a ser o Claude | ChatGPT (subscrição Plus) e Gemini (chave grátis) |
+| Codex CLI e Antigravity CLI | o "conselho": antes de uma tarefa grande, o Claude escreve o plano e o ChatGPT (pelo Codex) e o Gemini revêem-no, e revêem-se um ao outro. Quem decide e faz continua a ser o Claude | ChatGPT (subscrição Plus) e Gemini (subscrição Pro, pelo Antigravity CLI; a chave grátis do Gemini CLI fica de reserva) |

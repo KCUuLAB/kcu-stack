@@ -4,6 +4,9 @@ Cada versão fica ligada ao episódio em que foi mostrada.
 
 ## A quinta máquina: 2026-12-20
 
+- **Os PCs já não se desligam à 01:00:** há trabalho a correr de noite. O reinício das 05:00 também saiu. Horas dos automáticos corrigidas.
+- **O agente principal** passou para um container do Proxmox, para estar sempre ligado.
+- **Conselho:** o Gemini passou a correr pelo Antigravity CLI.
 - **Faltava o portátil Sony que serve os nossos sites.** Entra em Máquinas e nos diagramas, com o porquê de estar separado do resto.
 - **«Nada exposto» ficou mais certo:** os sites são públicos, e passam pela Cloudflare por um túnel de saída. Não há portas abertas no router.
 - O que está à volta das máquinas: switch, patch panel, UPS, ecrã e disco portátil.

@@ -9,7 +9,7 @@ flowchart TB
         pve["🧱 Mini PC · Proxmox<br/>DNS, automações, página inicial, vigias"]
         sites["🌐 Portátil Sony<br/>os nossos sites"]
     end
-    subgraph dia["🌙 Dormem de madrugada"]
+    subgraph dia["💪 Os PCs grandes"]
         jogos["🎮 PC de jogos · RTX 4070 Ti SUPER 16 GB<br/>imagem, vídeo, 3D, código"]
         trab["💻 PC de trabalho · RTX 2060 SUPER 8 GB<br/>agentes, estúdio, transcrição, apps"]
     end
@@ -25,7 +25,7 @@ flowchart TB
 
 | Máquina | Papel | CPU | GPU | RAM | Disco | Sistema |
 |---|---|---|---|---|---|---|
-| 🎮 PC de jogos | IA pesada (imagem, vídeo, 3D) e jogos | Ryzen 7 7800X3D (8 núcleos) | RTX 4070 Ti SUPER, 16 GB | 32 GB DDR5 | NVMe 1 TB | Windows 11 Pro |
+| 🎮 PC de jogos | IA pesada (imagem, vídeo, 3D) e jogos | Ryzen 7 7800X3D (8 núcleos) | RTX 4070 Ti SUPER, 16 GB | 32 GB DDR5 | NVMe 1 TB + HDD USB 1 TB | Windows 11 Pro |
 | 💻 PC de trabalho | Agentes, estúdio de vídeo, transcrição, apps de secretária | Ryzen 5 3600X | RTX 2060 SUPER, 8 GB | 32 GB DDR4 | NVMe 500 GB + HDD 2 TB + 2 × HDD SAS 4 TB | Windows 11 Pro |
 | 🍎 Mac mini | IA de texto 24/7 | Apple M4 | integrada | 16 GB | SSD 256 GB | macOS |
 | 🧱 Mini PC | Servidor Proxmox (homelab) | Ryzen 5 7430U (12 threads) | integrada | 32 GB | SSD 480 GB | Proxmox VE 9 |
@@ -36,7 +36,7 @@ flowchart TB
 - **PC de jogos = GPU grande.** Os 16 GB de VRAM aguentam modelos de imagem e vídeo que não cabem noutro lado. Quando não está a gerar nada, joga-se nele.
 - **Mac mini = texto sempre ligado.** O M4 corre um modelo de 9B a uma velocidade decente e gasta muito pouco. Os agentes pedem-lhe texto a qualquer hora sem acordar os PCs grandes.
 - **PC de trabalho = onde se trabalha.** Agentes de programação, o estúdio de vídeo e as apps que abrimos no telemóvel com o [KCU Window](https://github.com/KCUuLAB/kcu-window).
-- **Mini PC = o que nunca pode desligar.** DNS, automações, página inicial e vigias. Gasta pouco e está ligado 24/7.
+- **Mini PC = o que nunca pode desligar.** DNS, automações, página inicial, vigias e o agente principal. Gasta pouco e está ligado 24/7.
 
 - **Portátil antigo = os sites.** Servir páginas pede pouco, por isso um portátil parado chega bem. Fica separado do resto: é a única máquina com algo público, e o que é público não se mistura com o que é nosso. Sai por um túnel da Cloudflare, sem portas abertas no router.
 
@@ -48,7 +48,7 @@ flowchart TB
 | Patch panel Cat6 de 12 portas e cabos Cat6a curtos | Os cabos arrumados no rack. |
 | UPS MasterPower, 650 VA | Mantém tudo ligado num corte de luz. |
 | Ecrã tátil de 9" | Mostra o estado das máquinas. |
-| Disco portátil de 1 TB | Um disco USB para o que for preciso levar. |
+| Discos USB de 1 TB | Arquivo do que está parado. O que corre fica sempre no SSD. |
 
 ## Lições que aprendemos
 
