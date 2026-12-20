@@ -33,7 +33,7 @@
 
 ## Para quem é
 
-Para quem tem um PC parado, um mini PC ou uma placa gráfica e quer tirar mais partido deles. Não precisas de ser informático: começas com uma máquina e dois serviços.
+Para quem tem um PC parado, um mini PC ou uma placa gráfica e quer tirar mais partido deles. Não precisas de ser informático, mas vais copiar comandos para um terminal. Começas com uma máquina e dois serviços.
 
 ## O que está aqui
 
@@ -51,9 +51,9 @@ Para quem tem um PC parado, um mini PC ou uma placa gráfica e quer tirar mais p
 
 ## Começar em três passos
 
-1. **Escolhe uma máquina** que já tenhas. Um PC antigo chega.
-2. **Instala dois serviços:** uma página inicial e um bloqueador de anúncios. Vês o resultado no primeiro dia.
-3. **Faz uma cópia de segurança e testa-a.** Só depois juntas mais coisas.
+1. **[Escolhe uma máquina](docs/maquinas.md)** que já tenhas. Um PC antigo chega.
+2. **[Instala dois serviços](docs/proxmox.md):** uma página inicial e um bloqueador de anúncios. Vês o resultado no primeiro dia.
+3. **[Faz uma cópia de segurança](homelab/backup-proxmox) e testa-a.** Só depois juntas mais coisas.
 
 ## Princípios
 

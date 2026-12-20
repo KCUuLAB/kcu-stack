@@ -33,7 +33,7 @@
 
 ## Who it is for
 
-Anyone with a spare PC, a mini PC or a graphics card who wants more out of them. You do not need to work in IT: you start with one machine and two services.
+Anyone with a spare PC, a mini PC or a graphics card who wants more out of them. You do not need to work in IT, but you will copy commands into a terminal. You start with one machine and two services.
 
 ## What is in here
 
@@ -51,9 +51,9 @@ Anyone with a spare PC, a mini PC or a graphics card who wants more out of them.
 
 ## Start in three steps
 
-1. **Choose a machine** you already have. An old PC is enough.
-2. **Install two services:** a home page and an ad blocker. You see the result on day one.
-3. **Make a backup and test it.** Only then add more.
+1. **[Choose a machine](docs/en/maquinas.md)** you already have. An old PC is enough.
+2. **[Install two services](docs/en/proxmox.md):** a home page and an ad blocker. You see the result on day one.
+3. **[Make a backup](homelab/backup-proxmox) and test it.** Only then add more.
 
 ## Principles
 
