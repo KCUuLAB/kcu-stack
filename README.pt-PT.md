@@ -63,7 +63,7 @@ Para quem tem um PC parado, um mini PC ou uma placa gráfica e quer tirar mais p
 4. **Avisos só quando importam.** O silêncio quer dizer que está tudo bem.
 5. **Cópias testadas.** Uma cópia que nunca foi restaurada é só uma esperança.
 
-Queres ajuda para montar o teu? Os guias passo a passo e a assistência estão na [KCU Services](https://services.gguerreiro232.com/).
+Queres ajuda para montar o teu? Os guias passo a passo e a assistência estão na [KCU Services](https://github.com/KCUServices).
 
 ## FAQ
 

@@ -63,7 +63,7 @@ Anyone with a spare PC, a mini PC or a graphics card who wants more out of them.
 4. **Alerts only when they matter.** Silence means everything is fine.
 5. **Tested copies.** A backup that was never restored is only a hope.
 
-Want help building yours? The step-by-step guides and the assistance are at [KCU Services](https://services.gguerreiro232.com/).
+Want help building yours? The step-by-step guides and the assistance are at [KCU Services](https://github.com/KCUServices).
 
 ## FAQ
 
