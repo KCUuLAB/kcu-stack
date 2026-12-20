@@ -4,7 +4,7 @@
 
 # KCU Stack
 
-**O nosso setup completo: máquinas, Proxmox, IA local, n8n e apps, com diagramas.**
+**Monta o teu próprio homelab com IA local, passo a passo.**
 
 [English](README.md) · **Português (Portugal)**
 
@@ -17,110 +17,69 @@
 <details>
 <summary><kbd>Índice</kbd></summary>
 
-- [Como tudo se liga](#como-tudo-se-liga)
+- [Para quem é](#para-quem-é)
 - [O que está aqui](#o-que-está-aqui)
-- [Princípios que seguimos](#princípios-que-seguimos)
-- [O que fica de fora (de propósito)](#o-que-fica-de-fora-de-propósito)
-- [Episódios](#episódios)
+- [Começar em três passos](#começar-em-três-passos)
+- [Princípios](#princípios)
 - [FAQ](#faq)
 - [💬 Comunidade](#-comunidade)
 - [Licença](#licença)
 
 </details>
 
-**O nosso setup completo, como ele está a funcionar hoje.** São cinco máquinas em casa, um servidor Proxmox com 11 serviços, IA local a correr sem nuvem e as apps que usamos todos os dias. Para cada peça dizemos *para que serve* e *porque escolhemos assim*.
+**Um guia para montares o teu próprio servidor de casa com IA local.** Que máquinas escolher, o que instalar primeiro, que modelos cabem na tua placa e modelos de configuração prontos a adaptar.
 
-> Isto não é um tutorial de "copia e cola". É um mapa: vê o que te faz sentido e adapta ao teu. Nos vídeos mostramos cada parte a ser usada, sem cortes.
+> Os diagramas e os exemplos são representativos. Servem para tu montares o teu, não descrevem a nossa instalação.
 
-![A nossa página inicial](img/homepage.png)
+## Para quem é
 
-*A página inicial do homelab, onde tudo começa. Tapámos o widget do tempo, que diz onde vivemos.*
-
-## Como tudo se liga
-
-```mermaid
-flowchart LR
-    tel["📱 Telemóvel / portátil<br/>(em casa ou fora)"]
-    vpn{{"🔐 Rede privada<br/>Tailscale"}}
-    jogos["🎮 PC de jogos<br/>IA pesada: imagem, vídeo, 3D"]
-    trab["💻 PC de trabalho<br/>agentes, estúdio, apps"]
-    mac["🍎 Mac mini<br/>IA de texto, sempre ligado"]
-    pve["🧱 Mini PC Proxmox<br/>homelab 24/7"]
-    sites["🌐 Portátil Sony<br/>serve os nossos sites"]
-    visitas["🌍 Quem visita os sites"]
-
-    tel --> vpn
-    vpn --> pve
-    vpn --> trab
-    vpn --> mac
-    pve -- "ponte: um só endereço<br/>para tudo" --> jogos
-    pve --> trab
-    trab -- "pede texto" --> mac
-    trab -- "pede imagem/vídeo" --> jogos
-    pve -- "backup semanal" --> trab
-    trab -- "envia as páginas" --> sites
-    visitas -- "pela Cloudflare,<br/>por túnel de saída" --> sites
-```
-
-**A ideia central:** não há portas abertas no router. Só os sites são públicos, e passam pela Cloudflare, por um túnel que sai de casa. O resto passa por uma rede privada (Tailscale), e um pequeno servidor no Proxmox faz de "porta de entrada" única para os serviços de casa. Do telemóvel, abrimos uma página inicial e chegamos a tudo.
+Para quem tem um PC parado, um mini PC ou uma placa gráfica e quer tirar mais partido deles. Não precisas de ser informático: começas com uma máquina e dois serviços.
 
 ## O que está aqui
 
 | Parte | O que tem |
 |---|---|
-| [Máquinas](docs/maquinas.md) | As 5 máquinas, o hardware de cada uma e porque cada coisa corre onde corre. |
-| [Proxmox](docs/proxmox.md) | Cada container e VM do servidor de casa, e o papel de cada um. |
-| [IA local](docs/ia.md) | Os modelos que usamos, em que máquina, e as definições que funcionam bem em 8 GB e em 16 GB de VRAM. |
-| [Apps do dia a dia](docs/apps.md) | Obsidian, Voice Studio, FreeBuff, a homepage, KCU Window, PIGGY + LifeOS… |
-| [Automáticos](docs/automaticos.md) | O que corre sozinho: limpar RAM, manutenção, vigias, backups, relatórios. O código está no [kcu-automaticos](https://github.com/KCUuLAB/kcu-automaticos). |
-| [Canal do Discord](docs/discord.md) | Onde os alertas, os backups e o agente nos avisam. |
-| [Tema da homepage](tema-homepage) | O `custom.css` da nossa página inicial, pronto a usar. |
-| [Fluxos do n8n](n8n) | Respostas automáticas a comentários: Instagram (comentário → DM com o link) e YouTube. |
-| [Homelab](homelab) | Modelos prontos a adaptar: a [ponte Tailscale](homelab/ponte-tailscale) (um só endereço para todos os serviços de casa), o [backup semanal do Proxmox](homelab/backup-proxmox) com aviso no Discord e a [atualização para o Debian 13](homelab/atualizar-debian13) com backup antes. |
+| [Escolher as máquinas](docs/maquinas.md) | O que cada tipo de computador faz bem e por onde começar. |
+| [Proxmox](docs/proxmox.md) | Como separar os serviços, LXC ou VM, e boas primeiras escolhas. |
+| [IA local](docs/ia.md) | O que corre bem em 8 GB, em 16 GB e num Mac, com as definições que fazem diferença. |
+| [Apps que recomendamos](docs/apps.md) | Uma lista curta, com o site oficial de cada uma. |
+| [Automatizar](docs/automaticos.md) | Por onde começar e o que evitar. O código está no [kcu-automaticos](https://github.com/KCUuLAB/kcu-automaticos). |
+| [Avisos no Discord](docs/discord.md) | Receber só o que precisa de atenção. |
+| [Tema da homepage](tema-homepage) | Um `custom.css` de vidro escuro para o gethomepage. |
+| [Fluxos do n8n](n8n) | Respostas automáticas a comentários no Instagram e no YouTube. |
+| [Modelos prontos](homelab) | [Um só endereço para vários serviços](homelab/ponte-tailscale), [backup semanal do Proxmox](homelab/backup-proxmox) e [atualização para o Debian 13](homelab/atualizar-debian13). |
 
-## Princípios que seguimos
+## Começar em três passos
 
-1. **Local primeiro.** Se dá para correr em casa, corre em casa. A nuvem fica para o que não cabe.
-2. **Cada máquina com um papel.** A GPU grande faz imagem e vídeo, o Mac faz texto 24/7 a gastar pouco, o Proxmox guarda os serviços que nunca podem desligar, e um portátil antigo só serve os sites.
-3. **Nenhuma porta aberta.** Rede privada para entrar. Os sites, que são públicos, vivem numa máquina à parte e saem por túnel.
-4. **Tudo se vigia sozinho.** Se algo cai, volta a arrancar e avisa no Discord.
-5. **Nada corre ao calhas.** Cada tarefa tem hora, só mexe quando o PC está livre e deixa registo do que fez.
+1. **Escolhe uma máquina** que já tenhas. Um PC antigo chega.
+2. **Instala dois serviços:** uma página inicial e um bloqueador de anúncios. Vês o resultado no primeiro dia.
+3. **Faz uma cópia de segurança e testa-a.** Só depois juntas mais coisas.
 
-## O que fica de fora (de propósito)
+## Princípios
 
-- **Endereços, nomes de rede, portas e chaves.** Nenhum setup público deve ter isso, e o teu também não.
-- **O hardening do servidor passo a passo.** Está no [Playbook de Proteção](https://whop.com/kcu-services/kcu-playbook-protecao/) e na [Checklist de Segurança](https://whop.com/kcu-services/kcu-checklist-seguranca-servidor/).
-- **As listas do Pi-hole** que bloqueiam apostas e pornografia estão no [Pi-hole anti-apostas](https://whop.com/kcu-services/kcu-pihole-anti-apostas/).
+1. **Local primeiro.** Se dá para correr em casa, corre em casa.
+2. **Cada máquina com um papel.** Gastas menos e percebes melhor o que falhou.
+3. **Nada exposto sem necessidade.** Usa uma rede privada para chegares às tuas coisas.
+4. **Avisos só quando importam.** O silêncio quer dizer que está tudo bem.
+5. **Cópias testadas.** Uma cópia que nunca foi restaurada é só uma esperança.
 
-Queres isto montado no teu sem perder fins de semana? Temos a [Assistência KCU](https://whop.com/kcu-services/kcu-assistencia/).
-
-<div align="right">
-
-[![][voltar]](#readme-top)
-
-</div>
-
-## Episódios
-
-| Ep. | Vídeo | Estado do stack | O que mudou |
-|---|---|---|---|
-| 00 | *em breve* | [ep00](../../tree/ep00) | Primeira versão pública |
-
-O que mudou em cada versão está no [CHANGELOG](CHANGELOG.md).
+Queres ajuda para montar o teu? Os guias passo a passo e a assistência estão na [KCU Services](https://services.gguerreiro232.com/).
 
 ## FAQ
 
-**Preciso de 5 máquinas?**
-Não. Começa com uma. Um mini PC com Proxmox já te dá a homepage, o Pi-hole e as automações. Junta IA quando tiveres uma GPU.
+**Preciso de muitas máquinas?**
+Não. Uma chega para a página inicial, o bloqueio de anúncios e as automações. Junta IA quando tiveres uma placa gráfica.
 
-**Porquê Tailscale e não abrir portas?**
-Porque uma porta aberta é encontrada por bots em minutos. Com uma rede privada, só os teus aparelhos chegam aos serviços.
+**Quanto gasta de luz?**
+Um mini PC ou um Mac mini ligado o dia todo gasta pouco. Um PC com placa gráfica gasta muito mais: liga-o quando precisas.
 
-**Quanto gasta isto de luz?**
-O mini PC, o Mac e o portátil gastam pouco e estão sempre ligados. Os dois PCs grandes são os que mais gastam. Se não precisas deles à noite, o [desligar-noite](https://github.com/KCUuLAB/kcu-automaticos/tree/main/desligar-noite) desliga-os sem cortar o trabalho a ninguém.
+**Porquê uma rede privada em vez de abrir portas?**
+Porque só os teus aparelhos chegam aos teus serviços, e não tens de mexer no router.
 
-**Posso pedir para mostrarem uma parte em vídeo?**
-Sim, é para isso que servem as [Discussions](https://github.com/orgs/KCUuLAB/discussions/categories/ideas).
+**Posso pedir um tema?**
+Sim, nas [Discussions](https://github.com/orgs/KCUuLAB/discussions/categories/ideas).
+
+O que mudou está no [CHANGELOG](CHANGELOG.md).
 
 ## 💬 Comunidade
 

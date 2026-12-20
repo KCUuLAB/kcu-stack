@@ -1,72 +1,54 @@
-# Proxmox
+[English](en/proxmox.md) · **Português (Portugal)**
 
-O servidor de casa é um mini PC com **Proxmox VE**. Cada serviço vive no seu container (LXC) ou VM: se um parte, os outros continuam, e cada um tem backup à parte.
+# Organizar um servidor com Proxmox
+
+O [Proxmox VE](https://www.proxmox.com) deixa-te pôr cada serviço no seu container (LXC) ou máquina virtual: se um parte, os outros continuam, e cada um tem a sua cópia.
 
 ```mermaid
 flowchart LR
-    tel["📱 Os nossos aparelhos"] --> vpn{{"🔐 Rede privada"}}
-    net["🌍 Internet"] -. "só webhooks,<br/>por túnel de saída" .-> n8n
-
-    subgraph pve["🧱 Proxmox VE"]
-        ponte["🚪 Ponte<br/>porta de entrada única"]
-        n8n["⚙️ n8n<br/>automações"]
+    subgraph pve["🧱 Proxmox VE (exemplo)"]
         subgraph lxc["Containers LXC"]
-            pihole["🛡️ Pi-hole"]
-            agente["🤖 Agente + Discord<br/>PIGGY + LifeOS"]
-            phone["📱 Cloud Phone"]
-            searx["🔎 SearXNG"]
-            pulse["📊 Pulse"]
-            outros["🧰 MyIP · PegaProx"]
-        painel["🖥️ Painel dos PCs"]
+            a["🛡️ DNS e anúncios"]
+            b["⚙️ Automações"]
+            c["🔎 Pesquisa privada"]
         end
-        subgraph vms["VMs"]
-            docker["🐳 Docker<br/>Homepage · Portainer<br/>Uptime Kuma · Glances"]
-            umbrel["☂️ Umbrel<br/>Home Assistant, AFFiNE…"]
-            streamio["🎬 Stremio<br/>servidor"]
+        subgraph vm["Máquinas virtuais"]
+            d["🐳 Docker"]
+            e["🏠 Loja de apps"]
         end
     end
-
-    vpn --> ponte
-    ponte --> docker & umbrel & streamio & agente & phone & searx & pihole & outros & painel
-    casa["🏠 Todos os aparelhos da casa"] -- "DNS" --> pihole
-    pve -. "backup semanal" .-> bk["💾 Disco noutra máquina"]
 ```
 
-| Tipo | Nome | Para que serve |
+## LXC ou VM?
+
+| | LXC | VM |
 |---|---|---|
-| LXC | **pihole** | DNS da casa toda e bloqueio de anúncios. |
-| LXC | **agente** | Agente de IA "sempre ligado" ([Hermes Agent](https://github.com/NousResearch/hermes-agent)), bot do Discord, PIGGY e LifeOS. |
-| LXC | **cloud-phone** | Um telemóvel Android que se usa pelo browser (scrcpy por WebRTC). |
-| LXC | **myip** | Ferramentas de IP e de rede. |
-| LXC | **pegaprox** | Painel extra para gerir o Proxmox. |
-| LXC | **searxng** | Motor de pesquisa privado, sem rastreio. |
-| LXC | **pulse** | Métricas do canal e da loja, e relatório todas as noites no Discord. |
-| LXC | **n8n + ponte** | Automações (n8n), a "porta de entrada" (um nginx que dá acesso aos serviços de casa pela rede privada) e o Painel dos PCs: o ecrã de cada PC numa página, com botões para ligar e desligar. |
-| VM | **docker** | Página inicial ([homepage](https://gethomepage.dev)), Portainer, Uptime Kuma e Glances. |
-| VM | **umbrel** | [Umbrel](https://umbrel.com) com Home Assistant, AFFiNE, AudioBookShelf, BookLore, SwingMusic, [MeTube](https://github.com/alexta69/metube) (só para os nossos vídeos ou conteúdo com licença livre) e [RomM](https://github.com/rommapp/romm) (só cópias de jogos que temos)… |
-| VM | **streamio** | Servidor do [Stremio](https://www.stremio.com) para ver na TV e no telemóvel. Só com addons oficiais e legais. |
+| Memória e disco | gasta muito pouco | reserva mais |
+| Arranque | segundos | como um PC |
+| Kernel | partilha o do Proxmox | tem o seu |
+| Usa para | serviços pequenos e simples | Docker com muitas apps, sistemas fechados, Windows |
 
-## Decisões
+## Boas escolhas para começar
 
-- **LXC sempre que dá, VM só quando é preciso.** Um LXC gasta muito menos. A VM fica para o que precisa do seu próprio kernel (Docker "a sério", Umbrel).
-- **A ponte.** Em vez de pôr cada serviço na rede privada, um único container faz de porta de entrada e encaminha para os outros. Para juntar um serviço novo basta uma linha de configuração. O modelo está em [homelab/ponte-tailscale](../homelab/ponte-tailscale).
-- **Webhooks à parte.** O n8n recebe webhooks de fora por um túnel de saída que só deixa passar esses caminhos. O resto do servidor nunca fica visível. Os sites nem passam por aqui: estão numa [máquina à parte](maquinas.md).
-- **Backups para outra máquina.** Todas as semanas, para um disco do PC de trabalho. A VM do Stremio fica de fora, por escolha. Um backup no mesmo disco não é backup. Como montar está em [homelab/backup-proxmox](../homelab/backup-proxmox).
+| Serviço | Para quê |
+|---|---|
+| [Pi-hole](https://pi-hole.net) | Bloquear anúncios em todos os aparelhos |
+| [Homepage](https://gethomepage.dev) | Uma página com tudo o que tens |
+| [Uptime Kuma](https://github.com/louislam/uptime-kuma) | Saber quando algo cai |
+| [n8n](https://n8n.io) | Automatizar tarefas |
+| [Portainer](https://www.portainer.io) | Gerir o Docker sem linha de comandos |
+| [SearXNG](https://github.com/searxng/searxng) | Pesquisar sem rastreio |
+| [Umbrel](https://umbrel.com) | Instalar apps de casa com um clique |
+
+Começa com dois ou três. Junta outro só quando os primeiros já trabalham sem te lembrares deles.
+
+## Depois de instalar
+
+1. **Cópias primeiro.** Configura o [backup para outra máquina](../homelab/backup-proxmox) antes de meteres dados que te fazem falta, e testa um restauro.
+2. **Uma nota por serviço.** Para que serve e como se volta a montar.
+3. **Atualiza com cópia feita.** O guia para [passar para o Debian 13](../homelab/atualizar-debian13) mostra como.
+4. [ProxMenux](https://github.com/MacRimi/ProxMenux) dá-te menus para as tarefas comuns.
 
 ## Uso legal
 
-Algumas destas apps servem para coisas que podem ser legais ou não, conforme o que fazes com elas. A nossa regra:
-
-| App | Como a usamos |
-|---|---|
-| **Stremio** | Só com addons oficiais e legais (serviços que pagamos ou conteúdo livre). Nada de addons de pirataria. |
-| **RomM** | Só para guardar cópias de jogos que comprámos e temos. |
-| **MeTube** | Só para descarregar os nossos próprios vídeos ou conteúdo com licença livre (Creative Commons, domínio público). |
-
-Usa-as da mesma forma. A responsabilidade pelo que descarregas e vês é tua, e as leis de direitos de autor aplicam-se em casa também.
-
-## Ferramentas no próprio servidor
-
-- [ProxMenux](https://github.com/MacRimi/ProxMenux): menus para tarefas comuns do Proxmox.
-- Atualizações de segurança automáticas.
-- Proteção do servidor: o passo a passo está no [Playbook de Proteção](https://whop.com/kcu-services/kcu-playbook-protecao/).
+Servidores de média, de jogos e de descargas podem servir para coisas legais ou não. Usa só conteúdo teu, comprado ou com licença livre: as leis de direitos de autor aplicam-se em casa também.

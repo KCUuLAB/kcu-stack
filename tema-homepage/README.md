@@ -1,8 +1,6 @@
 # Tema da homepage: "Vidro ao anoitecer"
 
-O tema da nossa página inicial ([gethomepage](https://gethomepage.dev)): uma foto de fundo e cartões de vidro escuro por cima, separadores em pílula e um logótipo "KCU / HOMELAB".
-
-![Homepage com o tema](../img/homepage.png)
+Um tema para a página inicial [gethomepage](https://gethomepage.dev): uma foto de fundo e cartões de vidro escuro por cima, separadores em pílula e um logótipo "KCU / HOMELAB".
 
 ## Como usar
 

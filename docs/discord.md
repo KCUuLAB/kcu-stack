@@ -1,13 +1,15 @@
+[English](en/discord.md) · **Português (Portugal)**
+
 # Avisos num canal do Discord
 
-As máquinas, os agentes e os automáticos avisam-nos num **canal do Discord**. Do telemóvel vemos o que importa sem abrir mais nenhuma app.
+Um **canal do Discord** é uma forma simples e grátis de receberes os avisos das tuas máquinas no telemóvel, sem instalares mais nada.
 
 ```mermaid
 flowchart LR
     vigias["👀 Vigias e automáticos"] -- "webhook" --> canal["💬 Canal do Discord"]
     backups["💾 Backups"] -- "webhook" --> canal
     agente["🤖 Agente"] --> canal
-    canal --> nos["📱 Nós, no telemóvel"]
+    canal --> tu["📱 Tu, no telemóvel"]
 ```
 
 ## Regras que aprendemos

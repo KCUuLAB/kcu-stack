@@ -30,7 +30,7 @@ flowchart LR
 | **Modo snapshot** | Os serviços não param durante o backup. |
 | **zstd** | Comprime bem e é rápido, sem pesar no processador. |
 | **Guardar os 2 últimos** (`keep-last=2`) | Se o último backup tiver um problema, ainda há o da semana anterior, e o disco não enche. |
-| **Domingo à hora de almoço** | O PC que recebe os backups dorme de madrugada. Escolhe uma hora em que a máquina de destino está ligada. |
+| **Uma hora com tudo ligado** | Escolhe uma hora em que a máquina de destino está mesmo ligada. |
 | **Aviso só quando falha** | Uma mensagem por semana a dizer "correu bem" acaba ignorada. Só falamos quando é preciso. |
 
 ## 1. Juntar a pasta partilhada como storage
