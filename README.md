@@ -1,98 +1,98 @@
 <div align="center"><a name="readme-top"></a>
 
-<img src=".github/capa.png" alt="KCU Stack" width="100%">
+<img src=".github/capa-en.png" alt="KCU Stack" width="100%">
 
 # KCU Stack
 
-**O nosso setup completo: máquinas, Proxmox, IA local, n8n e apps, com diagramas.**
+**Our complete setup: machines, Proxmox, local AI, n8n and apps, with diagrams.**
 
-[▶️ YouTube](https://www.youtube.com/@KCUuLab) · [💬 Discord](https://discord.gg/PB48nVT9Ze) · [🎬 KCU Estúdio](https://whop.com/kcu-estudio-8e1c/) · [💡 Ideias](https://github.com/orgs/KCUuLAB/discussions/categories/ideas)
+**English** · [Português (Portugal)](README.pt-PT.md)
 
-[![Verificar](https://github.com/KCUuLAB/kcu-stack/actions/workflows/verificar.yml/badge.svg)](https://github.com/KCUuLAB/kcu-stack/actions/workflows/verificar.yml) [![][licenca]](LICENSE) [![][commit]](https://github.com/KCUuLAB/kcu-stack/commits) [![][discord]][discord-link] [![][youtube]][youtube-link] [![][instagram]][instagram-link]
+[▶️ YouTube](https://www.youtube.com/@KCUuLab) · [💬 Discord](https://discord.gg/PB48nVT9Ze) · [🎬 KCU Estúdio](https://whop.com/kcu-estudio-8e1c/) · [💡 Ideas](https://github.com/orgs/KCUuLAB/discussions/categories/ideas)
+
+[![Check](https://github.com/KCUuLAB/kcu-stack/actions/workflows/verificar.yml/badge.svg)](https://github.com/KCUuLAB/kcu-stack/actions/workflows/verificar.yml) [![][licenca]](LICENSE) [![][commit]](https://github.com/KCUuLAB/kcu-stack/commits) [![][discord]][discord-link] [![][youtube]][youtube-link] [![][instagram]][instagram-link]
 
 </div>
 
 <details>
-<summary><kbd>Índice</kbd></summary>
+<summary><kbd>Contents</kbd></summary>
 
-- [Como tudo se liga](#como-tudo-se-liga)
-- [O que está aqui](#o-que-está-aqui)
-- [Princípios que seguimos](#princípios-que-seguimos)
-- [O que fica de fora (de propósito)](#o-que-fica-de-fora-de-propósito)
-- [Episódios](#episódios)
+- [How it all connects](#how-it-all-connects)
+- [What is here](#what-is-here)
+- [Principles we follow](#principles-we-follow)
+- [What is left out (on purpose)](#what-is-left-out-on-purpose)
+- [Episodes](#episodes)
 - [FAQ](#faq)
-- [💬 Comunidade](#-comunidade)
-- [Licença](#licença)
+- [💬 Community](#-community)
+- [Licence](#licence)
 
 </details>
 
-**O nosso setup completo, como ele está a funcionar hoje.** São cinco máquinas em casa, um servidor Proxmox com 11 serviços, IA local a correr sem nuvem e as apps que usamos todos os dias. Para cada peça dizemos *para que serve* e *porque escolhemos assim*.
+**Our complete setup, as it is running today.** It is five machines at home, a Proxmox server with 11 services, local AI running without the cloud, and the apps we use every day. For each piece we say *what it is for* and *why we chose it this way*.
 
-> Isto não é um tutorial de "copia e cola". É um mapa: vê o que te faz sentido e adapta ao teu. Nos vídeos mostramos cada parte a ser usada, sem cortes.
->
-> *Our full home setup: five machines, a Proxmox server, local AI and the apps we use every day, with the reasons behind each choice. (In Portuguese.)*
+> This is not a "copy and paste" tutorial. It is a map: see what makes sense to you and adapt it to your own setup. In the videos we show each part being used, with no cuts.
 
-![A nossa página inicial](img/homepage.png)
+![Our home page](img/homepage.png)
 
-*A página inicial do homelab, onde tudo começa. Tapámos o widget do tempo, que diz onde vivemos.*
+*The homelab home page, where everything starts. We covered the weather widget, because it shows where we live.*
 
-## Como tudo se liga
+## How it all connects
 
 ```mermaid
 flowchart LR
-    tel["📱 Telemóvel / portátil<br/>(em casa ou fora)"]
-    vpn{{"🔐 Rede privada<br/>Tailscale"}}
-    jogos["🎮 PC de jogos<br/>IA pesada: imagem, vídeo, 3D"]
-    trab["💻 PC de trabalho<br/>agentes, estúdio, apps"]
-    mac["🍎 Mac mini<br/>IA de texto, sempre ligado"]
-    pve["🧱 Mini PC Proxmox<br/>homelab 24/7"]
-    sites["🌐 Portátil Sony<br/>serve os nossos sites"]
-    visitas["🌍 Quem visita os sites"]
+    tel["📱 Phone / laptop<br/>(at home or away)"]
+    vpn{{"🔐 Private network<br/>Tailscale"}}
+    jogos["🎮 Gaming PC<br/>heavy AI: image, video, 3D"]
+    trab["💻 Work PC<br/>agents, studio, apps"]
+    mac["🍎 Mac mini<br/>text AI, always on"]
+    pve["🧱 Proxmox mini PC<br/>homelab 24/7"]
+    sites["🌐 Sony laptop<br/>serves our sites"]
+    visitas["🌍 People visiting the sites"]
 
     tel --> vpn
     vpn --> pve
     vpn --> trab
     vpn --> mac
-    pve -- "ponte: um só endereço<br/>para tudo" --> jogos
+    pve -- "bridge: a single address<br/>for everything" --> jogos
     pve --> trab
-    trab -- "pede texto" --> mac
-    trab -- "pede imagem/vídeo" --> jogos
-    pve -- "backup semanal" --> trab
-    trab -- "envia as páginas" --> sites
-    visitas -- "pela Cloudflare,<br/>por túnel de saída" --> sites
+    trab -- "asks for text" --> mac
+    trab -- "asks for image/video" --> jogos
+    pve -- "weekly backup" --> trab
+    trab -- "sends the pages" --> sites
+    visitas -- "through Cloudflare,<br/>by outbound tunnel" --> sites
 ```
 
-**A ideia central:** não há portas abertas no router. Só os sites são públicos, e passam pela Cloudflare, por um túnel que sai de casa. O resto passa por uma rede privada (Tailscale), e um pequeno servidor no Proxmox faz de "porta de entrada" única para os serviços de casa. Do telemóvel, abrimos uma página inicial e chegamos a tudo.
+**The core idea:** there are no open ports on the router. Only the sites are public, and they go through Cloudflare, by a tunnel that leaves from home. Everything else goes through a private network (Tailscale), and a small server on Proxmox acts as the single "front door" for the home services. From the phone, we open one home page and reach everything.
 
-## O que está aqui
+## What is here
 
-| Parte | O que tem |
+| Part | What it has |
 |---|---|
-| [Máquinas](docs/maquinas.md) | As 5 máquinas, o hardware de cada uma e porque cada coisa corre onde corre. |
-| [Proxmox](docs/proxmox.md) | Cada container e VM do servidor de casa, e o papel de cada um. |
-| [IA local](docs/ia.md) | Os modelos que usamos, em que máquina, e as definições que funcionam bem em 8 GB e em 16 GB de VRAM. |
-| [Apps do dia a dia](docs/apps.md) | Obsidian, Voice Studio, FreeBuff, a homepage, KCU Window, PIGGY + LifeOS… |
-| [Automáticos](docs/automaticos.md) | O que corre sozinho: limpar RAM, manutenção, vigias, backups, relatórios. O código está no [kcu-automaticos](https://github.com/KCUuLAB/kcu-automaticos). |
-| [Canal do Discord](docs/discord.md) | Onde os alertas, os backups e o agente nos avisam. |
-| [Tema da homepage](tema-homepage) | O `custom.css` da nossa página inicial, pronto a usar. |
-| [Fluxos do n8n](n8n) | Respostas automáticas a comentários: Instagram (comentário → DM com o link) e YouTube. |
-| [Homelab](homelab) | Modelos prontos a adaptar: a [ponte Tailscale](homelab/ponte-tailscale) (um só endereço para todos os serviços de casa), o [backup semanal do Proxmox](homelab/backup-proxmox) com aviso no Discord e a [atualização para o Debian 13](homelab/atualizar-debian13) com backup antes. |
+| [Machines](docs/maquinas.md) | The 5 machines, the hardware of each one and why each thing runs where it runs. |
+| [Proxmox](docs/proxmox.md) | Each container and VM on the home server, and the role of each one. |
+| [Local AI](docs/ia.md) | The models we use, on which machine, and the settings that work well on 8 GB and on 16 GB of VRAM. |
+| [Everyday apps](docs/apps.md) | Obsidian, Voice Studio, FreeBuff, the homepage, KCU Window, PIGGY + LifeOS… |
+| [Automatics](docs/automaticos.md) | What runs by itself: clearing RAM, maintenance, watchdogs, backups, reports. The code is in [kcu-automaticos](https://github.com/KCUuLAB/kcu-automaticos). |
+| [Discord channel](docs/discord.md) | Where the alerts, the backups and the agent notify us. |
+| [Homepage theme](tema-homepage) | The `custom.css` of our home page, ready to use. |
+| [n8n flows](n8n) | Automatic replies to comments: Instagram (comment → DM with the link) and YouTube. |
+| [Homelab](homelab) | Templates ready to adapt: the [Tailscale bridge](homelab/ponte-tailscale) (a single address for all the home services), the [weekly Proxmox backup](homelab/backup-proxmox) with a Discord notice and the [upgrade to Debian 13](homelab/atualizar-debian13) with a backup first. |
 
-## Princípios que seguimos
+## Principles we follow
 
-1. **Local primeiro.** Se dá para correr em casa, corre em casa. A nuvem fica para o que não cabe.
-2. **Cada máquina com um papel.** A GPU grande faz imagem e vídeo, o Mac faz texto 24/7 a gastar pouco, o Proxmox guarda os serviços que nunca podem desligar, e um portátil antigo só serve os sites.
-3. **Nenhuma porta aberta.** Rede privada para entrar. Os sites, que são públicos, vivem numa máquina à parte e saem por túnel.
-4. **Tudo se vigia sozinho.** Se algo cai, volta a arrancar e avisa no Discord.
-5. **Nada corre ao calhas.** Cada tarefa tem hora, só mexe quando o PC está livre e deixa registo do que fez.
+1. **Local first.** If it can run at home, it runs at home. The cloud is for what does not fit.
+2. **Each machine has a role.** The big GPU does image and video, the Mac does text 24/7 using little power, Proxmox holds the services that can never go off, and an old laptop only serves the sites.
+3. **No open ports.** A private network to get in. The sites, which are public, live on a separate machine and go out through a tunnel.
+4. **Everything watches itself.** If something goes down, it starts again and tells us on Discord.
+5. **Nothing runs at random.** Each task has a time, only acts when the PC is free and leaves a record of what it did.
 
-## O que fica de fora (de propósito)
+## What is left out (on purpose)
 
-- **Endereços, nomes de rede, portas e chaves.** Nenhum setup público deve ter isso, e o teu também não.
-- **O hardening do servidor passo a passo.** Está no [Playbook de Proteção](https://whop.com/kcu-services/kcu-playbook-protecao/) e na [Checklist de Segurança](https://whop.com/kcu-services/kcu-checklist-seguranca-servidor/).
-- **As listas do Pi-hole** que bloqueiam apostas e pornografia estão no [Pi-hole anti-apostas](https://whop.com/kcu-services/kcu-pihole-anti-apostas/).
+- **Addresses, network names, ports and keys.** No public setup should have these, and yours should not either.
+- **Server hardening, step by step.** It is in the [Protection Playbook](https://whop.com/kcu-services/kcu-playbook-protecao/) and in the [Security Checklist](https://whop.com/kcu-services/kcu-checklist-seguranca-servidor/).
+- **The Pi-hole lists** that block gambling and pornography are in [Pi-hole anti-gambling](https://whop.com/kcu-services/kcu-pihole-anti-apostas/).
 
-Queres isto montado no teu sem perder fins de semana? Temos a [Assistência KCU](https://whop.com/kcu-services/kcu-assistencia/).
+Do you want this set up on your own system without losing weekends? We have [Assistência KCU](https://whop.com/kcu-services/kcu-assistencia/).
 
 <div align="right">
 
@@ -100,41 +100,41 @@ Queres isto montado no teu sem perder fins de semana? Temos a [Assistência KCU]
 
 </div>
 
-## Episódios
+## Episodes
 
-| Ep. | Vídeo | Estado do stack | O que mudou |
+| Ep. | Video | Stack state | What changed |
 |---|---|---|---|
-| 00 | *em breve* | [ep00](../../tree/ep00) | Primeira versão pública |
+| 00 | *coming soon* | [ep00](../../tree/ep00) | First public version |
 
-O que mudou em cada versão está no [CHANGELOG](CHANGELOG.md).
+What changed in each version is in the [CHANGELOG](CHANGELOG.md).
 
 ## FAQ
 
-**Preciso de 5 máquinas?**
-Não. Começa com uma. Um mini PC com Proxmox já te dá a homepage, o Pi-hole e as automações. Junta IA quando tiveres uma GPU.
+**Do I need 5 machines?**
+No. Start with one. A mini PC with Proxmox already gives you the homepage, Pi-hole and the automations. Add AI when you have a GPU.
 
-**Porquê Tailscale e não abrir portas?**
-Porque uma porta aberta é encontrada por bots em minutos. Com uma rede privada, só os teus aparelhos chegam aos serviços.
+**Why Tailscale and not open ports?**
+Because bots find an open port within minutes. With a private network, only your own devices reach the services.
 
-**Quanto gasta isto de luz?**
-O mini PC, o Mac e o portátil gastam pouco e estão sempre ligados. Os dois PCs grandes são os que mais gastam. Se não precisas deles à noite, o [desligar-noite](https://github.com/KCUuLAB/kcu-automaticos/tree/main/desligar-noite) desliga-os sem cortar o trabalho a ninguém.
+**How much power does this use?**
+The mini PC, the Mac and the laptop use little and are always on. The two big PCs use the most. If you do not need them at night, [desligar-noite](https://github.com/KCUuLAB/kcu-automaticos/tree/main/desligar-noite) turns them off without interrupting anyone's work.
 
-**Posso pedir para mostrarem uma parte em vídeo?**
-Sim, é para isso que servem as [Discussions](https://github.com/orgs/KCUuLAB/discussions/categories/ideas).
+**Can I ask you to show a part on video?**
+Yes, that is what the [Discussions](https://github.com/orgs/KCUuLAB/discussions/categories/ideas) are for.
 
-## 💬 Comunidade
+## 💬 Community
 
 | | |
 |---|---|
-| 💬 **[Discord do KCU Estúdio](https://discord.gg/PB48nVT9Ze)** | Conversa, tira dúvidas e pede ajuda privada por ticket. |
-| 💡 **[Ideias no GitHub](https://github.com/orgs/KCUuLAB/discussions/categories/ideas)** | Propõe melhorias: as boas entram, com o teu nome. |
-| ▶️ **[KCU Lab no YouTube](https://www.youtube.com/@KCUuLab)** | Vídeos completos, do início ao fim, sem cortes. |
+| 💬 **[KCU Estúdio Discord](https://discord.gg/PB48nVT9Ze)** | Chat, ask questions and get private help by ticket. |
+| 💡 **[Ideas on GitHub](https://github.com/orgs/KCUuLAB/discussions/categories/ideas)** | Suggest improvements: the good ones go in, with your name. |
+| ▶️ **[KCU Lab on YouTube](https://www.youtube.com/@KCUuLab)** | Full videos, from start to finish, with no cuts. |
 
-## Licença
+## Licence
 
-[PolyForm Noncommercial 1.0.0](LICENSE): podes usar e adaptar à vontade para uso pessoal. Para vender ou usar num negócio, fala connosco no Instagram [@kcuu.lab](https://www.instagram.com/kcuu.lab).
+[PolyForm Noncommercial 1.0.0](LICENSE): you can use and adapt this freely for personal use. To sell it or use it in a business, talk to us on Instagram [@kcuu.lab](https://www.instagram.com/kcuu.lab).
 
-**Marca e imagens:** o nome KCU, os logótipos e as imagens dos produtos são do KCU Lab, com todos os direitos reservados. A licença cobre só o código e a documentação. Ver [MARCA.md](MARCA.md).
+**Brand and images:** the KCU name, the logos and the product images belong to KCU Lab, all rights reserved. The licence covers only the code and the documentation. See [MARCA.md](MARCA.md).
 
 <div align="right">
 
@@ -143,7 +143,7 @@ Sim, é para isso que servem as [Discussions](https://github.com/orgs/KCUuLAB/di
 </div>
 
 [voltar]: https://img.shields.io/badge/VOLTAR_AO_TOPO-151515?style=flat-square&labelColor=black
-[discord]: https://img.shields.io/badge/Discord-comunidade-5865F2?style=flat-square&labelColor=black&logo=discord&logoColor=white
+[discord]: https://img.shields.io/badge/Discord-community-5865F2?style=flat-square&labelColor=black&logo=discord&logoColor=white
 [discord-link]: https://discord.gg/PB48nVT9Ze
 [instagram]: https://img.shields.io/badge/Instagram-kcuu.lab-E4405F?style=flat-square&labelColor=black&logo=instagram&logoColor=white
 [instagram-link]: https://www.instagram.com/kcuu.lab/
@@ -151,5 +151,5 @@ Sim, é para isso que servem as [Discussions](https://github.com/orgs/KCUuLAB/di
 [youtube-link]: https://www.youtube.com/@KCUuLab
 [loja]: https://img.shields.io/badge/Loja-Whop-FA4616?style=flat-square&labelColor=black
 [loja-link]: https://whop.com/kcu-services/
-[licenca]: https://img.shields.io/badge/licença-PolyForm_NC_1.0-E2B04A?style=flat-square&labelColor=black
-[commit]: https://img.shields.io/github/last-commit/KCUuLAB/kcu-stack?style=flat-square&labelColor=black&color=E2B04A&label=atualizado
+[licenca]: https://img.shields.io/badge/licence-PolyForm_NC_1.0-E2B04A?style=flat-square&labelColor=black
+[commit]: https://img.shields.io/github/last-commit/KCUuLAB/kcu-stack?style=flat-square&labelColor=black&color=E2B04A&label=updated
